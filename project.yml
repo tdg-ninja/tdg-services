@@ -1,0 +1,75 @@
+name: TDGServices
+options:
+  bundleIdPrefix: com.tdgendor
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+schemes:
+  TDGServices:
+    build:
+      targets:
+        TDGServices: all
+        TDGServicesWidget: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    archive:
+      config: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  TDGServices:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    info:
+      path: TDGServices/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: TDG Services
+    entitlements:
+      path: TDGServices/TDGServices.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tdgendor.tdg-services
+        CODE_SIGN_STYLE: Automatic
+    sources:
+      - path: TDGServices
+        excludes:
+          - "*.entitlements"
+          - Info.plist
+      - path: Shared
+    dependencies:
+      - target: TDGServicesWidget
+        embed: true
+
+  TDGServicesWidget:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "14.0"
+    info:
+      path: TDGServicesWidget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: TDGServicesWidget/TDGServicesWidget.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tdgendor.tdg-services.widget
+        CODE_SIGN_STYLE: Automatic
+    sources:
+      - path: TDGServicesWidget
+        excludes:
+          - "*.entitlements"
+          - Info.plist
+      - path: Shared
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
