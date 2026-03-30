@@ -27,7 +27,7 @@ TDGServicesWidget (sandboxed WidgetKit extension)
 
 | Service | Repo | Status file |
 |---------|------|-------------|
-| note-extractor | [note-extractor](https://github.com/tdgendor/note-extractor) | `note-extractor.json` |
+| note-extractor | [note-extractor](https://github.com/tdg-ninja/note-extractor) | `note-extractor.json` |
 
 ---
 
@@ -49,7 +49,7 @@ xcodebuild -version
 ### 2. Clone the repo
 
 ```bash
-git clone https://github.com/tdgendor/tdg-services ~/Documents/GitHub/tdg-services
+git clone https://github.com/tdg-ninja/tdg-services ~/Documents/GitHub/tdg-services
 cd ~/Documents/GitHub/tdg-services
 ```
 
@@ -154,7 +154,7 @@ Status values: `ok` | `error` | `running`
 
 ### TypeScript helper (copy from note-extractor)
 
-The `src/status.ts` in [note-extractor](https://github.com/tdgendor/note-extractor) is a reusable pattern:
+The `src/status.ts` in [note-extractor](https://github.com/tdg-ninja/note-extractor) is a reusable pattern:
 
 ```typescript
 import { writeStatus } from "./status.js";
